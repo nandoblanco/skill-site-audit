@@ -38,7 +38,7 @@ Pre-launch QA and accessibility sweeps across multi-page web apps usually fall i
 ### Option 1: Install via Agent Skills CLI (Recommended)
 
 ```sh
-npx skills add nandoblanco/site-audit
+npx skills add nandoblanco/skill-site-audit
 ```
 
 Then install Node dependencies and Chromium once inside the installed skill directory (for example, `~/.agents/skills/site-audit` or `~/.claude/skills/site-audit`):
@@ -53,7 +53,7 @@ npm run setup
 Clone into whichever skills directory your agent reads (`~/.agents/skills/site-audit`, `~/.claude/skills/site-audit`, or `.agents/skills/site-audit` inside a project):
 
 ```sh
-git clone https://github.com/nandoblanco/site-audit.git ~/.agents/skills/site-audit
+git clone https://github.com/nandoblanco/skill-site-audit.git ~/.agents/skills/site-audit
 cd ~/.agents/skills/site-audit
 npm install
 npm run setup

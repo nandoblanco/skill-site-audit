@@ -6,9 +6,9 @@
   "author": "nandoblanco",
   "repository": {
     "type": "git",
-    "url": "https://github.com/nandoblanco/site-audit.git"
+    "url": "https://github.com/nandoblanco/skill-site-audit.git"
   },
-  "homepage": "https://github.com/nandoblanco/site-audit#readme",
+  "homepage": "https://github.com/nandoblanco/skill-site-audit#readme",
   "sideEffects": false,
   "engines": {
     "node": ">=18"
