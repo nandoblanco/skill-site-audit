@@ -1,6 +1,6 @@
 {
-  "name": "site-audit",
-  "version": "1.0.0",
+  "name": "@nandoblanco/site-audit",
+  "version": "1.0.1",
   "description": "Portable Agent Skill and read-only Playwright site/page auditor covering WCAG AAA axe-core checks, headless ARIA trees, keyboard focus walks, responsive clipping, runtime/broken-asset detection, design consistency, local source tokens, and recheck diffs.",
   "license": "MIT",
   "author": "nandoblanco",
@@ -10,8 +10,11 @@
   },
   "homepage": "https://github.com/nandoblanco/skill-site-audit#readme",
   "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.20.0"
   },
   "scripts": {
     "setup": "playwright install chromium",

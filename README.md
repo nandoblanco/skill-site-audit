@@ -33,7 +33,7 @@ Pre-launch QA and accessibility sweeps across multi-page web apps usually fall i
 
 ## Installation
 
-`site-audit` follows the open [Agent Skills](https://agentskills.io) format (`SKILL.md` + `references/` + `scripts/`) and works in OpenCode, Claude Code, Codex, Cursor, or directly from the terminal with Node.js 18+.
+`site-audit` follows the open [Agent Skills](https://agentskills.io) format (`SKILL.md` + `references/` + `scripts/`) and works in OpenCode, Claude Code, Codex, Cursor, or directly from the terminal with Node.js 22.20+.
 
 ### Option 1: Install via Agent Skills CLI (Recommended)
 
@@ -58,6 +58,18 @@ cd ~/.agents/skills/site-audit
 npm install
 npm run setup
 ```
+
+### Option 3: Install the Standalone Runner from npm
+
+Install the runner in your project without registering the Agent Skill:
+
+```sh
+npm install @nandoblanco/site-audit
+npx playwright install chromium
+node node_modules/@nandoblanco/site-audit/scripts/site-audit.mjs http://localhost:3000 --max 1
+```
+
+Use Option 1 or 2 when your coding agent should also discover `SKILL.md`.
 
 ### From a Local Directory
 

@@ -2,7 +2,7 @@
 name: site-audit
 description: "Read-only Playwright site, page, and WCAG AAA accessibility audit (never edits source). Crawls up to 30 pages or checks a single page/modal/drawer at 1440 and 375 for axe, ARIA, keyboard/focus, overflow, broken assets, and console errors; writes report.md, report.html, and screenshots."
 license: MIT
-compatibility: "Requires Node.js 18+, playwright, and @axe-core/playwright (install once with `npm install && npx playwright install chromium` in the skill directory)."
+compatibility: "Requires Node.js 22.20+, playwright, and @axe-core/playwright (install once with `npm install && npx playwright install chromium` in the skill directory)."
 ---
 
 # Site & Page Audit (Read-Only)
