@@ -1,11 +1,11 @@
 ---
-name: site-audit
-description: "Read-only Playwright site, page, and WCAG AAA accessibility audit (never edits source). Crawls up to 30 pages or checks a single page/modal/drawer at 1440 and 375 for axe, ARIA, keyboard/focus, overflow, broken assets, and console errors; writes report.md, report.html, and screenshots."
+name: ui-audit
+description: "Read-only frontend quality and accessibility audit in Playwright (never edits source). Use for site/page UI audits or modal/drawer reviews: checks up to 30 pages at 1440 and 375 for axe, ARIA, keyboard/focus, overflow, clipping, broken assets, runtime errors, and design drift; writes reports and screenshots."
 license: MIT
 compatibility: "Requires Node.js 22.20+, playwright, and @axe-core/playwright (install once with `npm install && npx playwright install chromium` in the skill directory)."
 ---
 
-# Site & Page Audit (Read-Only)
+# UI Audit (Read-Only)
 
 Run deterministic Playwright checks first, then add human judgment. **Never edit application source code** during an audit; only move into remediation if the user separately asks to fix findings.
 
@@ -13,23 +13,23 @@ Run deterministic Playwright checks first, then add human judgment. **Never edit
 
 | Request | Mode | Command / Method |
 | --- | --- | --- |
-| "Check this site" / multi-page QA / client report / recheck | **Site crawl** (`--max 30`) | `node <skill-dir>/scripts/site-audit.mjs <url> --max 30 ...` |
-| "Check this page" / single-page QA + screenshots | **Single-page sweep** (`--max 1`) | `node <skill-dir>/scripts/site-audit.mjs <url> --max 1 ...` |
+| "Check this site" / multi-page QA / client report / recheck | **Site crawl** (`--max 30`) | `node <skill-dir>/scripts/ui-audit.mjs <url> --max 30 ...` |
+| "Check this page" / single-page QA + screenshots | **Single-page sweep** (`--max 1`) | `node <skill-dir>/scripts/ui-audit.mjs <url> --max 1 ...` |
 | Specific interactive state, logged-in view, form step, or modal/drawer dialog | **Interactive state audit** | Targeted Playwright script with `@axe-core/playwright` + [references/dialog-checklist.md](references/dialog-checklist.md) |
 
 Record scope before running: target URL(s), mode (`--max 30`, `--max 1`, or interactive state label + reproduction steps), whether a local source folder exists (`--src` enables the token scan), and whether this is a first run or a recheck. Never record credentials, cookies, headers, or tokens.
 
 ## 2. Run
 
-### A. Site crawl or single-page sweep (`scripts/site-audit.mjs`)
+### A. Site crawl or single-page sweep (`scripts/ui-audit.mjs`)
 
 ```sh
-node <skill-dir>/scripts/site-audit.mjs <url> --max 30 --src <local-source-dir> --out .screenshots/site-audit
+node <skill-dir>/scripts/ui-audit.mjs <url> --max 30 --src <local-source-dir> --out .screenshots/ui-audit
 ```
 
 - Pass `--max 1` to audit only the given page.
 - Accepts `http://`, `https://`, and `file://` URLs (`file://` automatically runs in single-page mode).
-- Run from the target project root (default output folder is `.screenshots/site-audit-<host>/`).
+- Run from the target project root (default output folder is `.screenshots/ui-audit-<host>/`). For an existing audit, pass its original `--out` to retain the recheck baseline.
 - Omit `--src` when there is no local source directory to scan.
 - Crawl scope defaults to `--scope path` (links under the start URL's folder). Pass `--scope origin` to crawl the whole host.
 - Pass `--fail-on high|medium|low` in CI to exit `1` when any finding meets or exceeds that severity (default exits `0`).

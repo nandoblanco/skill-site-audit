@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 (2026-12-03)
+
+- Rename the Agent Skill to `ui-audit`, the GitHub repository to `skill-ui-audit`, and the npm package to `@nandoblanco/ui-audit` to clarify its frontend quality and accessibility scope.
+- Make `scripts/ui-audit.mjs` the primary runner and use `.screenshots/ui-audit-<host>/` by default; retain `scripts/site-audit.mjs` as a compatibility entrypoint. Pass the previous `--out` folder to retain an existing recheck baseline.
+- Update report headings and installation documentation without changing audit checks, read-only behavior, or report schemas.
+
 ## 1.0.1 (2026-12-02)
 
 - Correct the Node.js requirement to 22.20+ across package metadata, the lockfile, skill compatibility, and installation documentation to cover the locked dependencies and Skills CLI.

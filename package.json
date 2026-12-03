@@ -1,14 +1,14 @@
 {
-  "name": "@nandoblanco/site-audit",
-  "version": "1.0.1",
-  "description": "Portable Agent Skill and read-only Playwright site/page auditor covering WCAG AAA axe-core checks, headless ARIA trees, keyboard focus walks, responsive clipping, runtime/broken-asset detection, design consistency, local source tokens, and recheck diffs.",
+  "name": "@nandoblanco/ui-audit",
+  "version": "1.1.0",
+  "description": "Portable Agent Skill and read-only Playwright UI auditor covering WCAG AAA axe-core checks, headless ARIA trees, keyboard focus walks, responsive clipping, runtime/broken-asset detection, design consistency, local source tokens, and recheck diffs.",
   "license": "MIT",
   "author": "nandoblanco",
   "repository": {
     "type": "git",
-    "url": "https://github.com/nandoblanco/skill-site-audit.git"
+    "url": "https://github.com/nandoblanco/skill-ui-audit.git"
   },
-  "homepage": "https://github.com/nandoblanco/skill-site-audit#readme",
+  "homepage": "https://github.com/nandoblanco/skill-ui-audit#readme",
   "sideEffects": false,
   "publishConfig": {
     "access": "public"
@@ -18,7 +18,7 @@
   },
   "scripts": {
     "setup": "playwright install chromium",
-    "audit": "node scripts/site-audit.mjs"
+    "audit": "node scripts/ui-audit.mjs"
   },
   "files": [
     "SKILL.md",
@@ -30,6 +30,7 @@
     "references/dialog-checklist.md",
     "references/manual-boundaries.md",
     "scripts/dom-checks.mjs",
+    "scripts/ui-audit.mjs",
     "scripts/site-audit.mjs"
   ],
   "dependencies": {

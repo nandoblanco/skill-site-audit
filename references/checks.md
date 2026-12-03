@@ -1,6 +1,6 @@
 # Checks reference
 
-What `scripts/site-audit.mjs` measures, how severity is assigned, and known false positives.
+What `scripts/ui-audit.mjs` measures, how severity is assigned, and known false positives.
 
 ## Accessibility (axe-core, both viewports + site-wide title check)
 
@@ -84,4 +84,4 @@ False positives: projects without a token system (treat as a refactor suggestion
 ## Recheck keys & CI exit codes
 
 - Findings match across runs by `page | viewport | rule | selector or title`. A changed selector (for example after a DOM restructure) appears as one fixed plus one new finding; inspect the pair before claiming a fix.
-- By default `site-audit.mjs` exits `0` after writing reports so interactive audits do not fail shell pipelines. Pass `--fail-on high`, `--fail-on medium`, or `--fail-on low` to exit `1` when any finding meets or exceeds that severity.
+- By default `ui-audit.mjs` exits `0` after writing reports so interactive audits do not fail shell pipelines. Pass `--fail-on high`, `--fail-on medium`, or `--fail-on low` to exit `1` when any finding meets or exceeds that severity.
